@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> sistem AI </title>
+    <link rel="stylesheet" href="index1.css">
+    <link rel="stylesheet" href="chat.css">
+</head>
+
+<header>
+<div class="A">
+
+    <div class="left">
+
+        <!-- From Uiverse.io by JulanDeAlb --> 
+        <label class="hamburger" style="height: 38px; margin-left: 20px;">
+        <input type="checkbox">
+             <svg viewBox="0 0 32 32">
+        <path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"></path>
+        <path class="line" d="M7 16 27 16"></path>
+             </svg> 
+        </label>
+
+    </div>
+    
+    <div class="B"> robot AI </div>
+
+    <div class="right">
+        <input id="theme-toggle" class="theme-toggle" type="checkbox" style="margin-right: 20px;">
+        <label for="theme-toggle" class="theme-btn"></label>
+    </div>
+
+    
+</div>
+</header>
+
+<body>
+    
+
+
+<div class="chat-wrapper">
+<div class="container">
+    <div id="chatbot">
+         <div class="dot"></div>
+         <div class="dot"></div>
+         <div class="dot"></div>
+        </div>
+        <div id="chatbot-corner"></div>
+         <div id="antenna">
+         <div id="beam"></div>
+         <div id="beam-pulsar"></div>
+        </div>
+    </div>
+</div>
+
+
+
+    <script>
+        const toggle = document.getElementById("theme-toggle");
+const body = document.body;
+
+// اگر قبلاً حالت ذخیره شده باشد
+const savedTheme = localStorage.getItem("theme");
+
+// اگر چیزی ذخیره نشده باشد از تنظیمات سیستم استفاده کن
+if (savedTheme) {
+
+    if (savedTheme === "light") {
+        body.classList.add("light");
+        toggle.checked = true;
+    }
+
+} else {
+
+    if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+        body.classList.add("light");
+        toggle.checked = true;
+    }
+
+}
+
+// تغییر حالت با کلیک
+
+toggle.addEventListener("change", () => {
+
+    if (toggle.checked) {
+
+        body.classList.add("light");
+        localStorage.setItem("theme", "light");
+
+    } else {
+
+        body.classList.remove("light");
+        localStorage.setItem("theme", "dark");
+
+    }
+
+});
+    </script>
+</body>
+</html>
